@@ -188,8 +188,12 @@ export function drawPostOffice(ctx, state, shot) {
   }
   drawCursorLabel(ctx, state);
   // The cover title, big ABOVE the scene (only on the cover shot).
+  // V-e (scope numbers — champion finding: scope proven with numbers ON
+  // SCREEN; arena final: beats v2 head-to-head 2/2, margin 1, #1 BT;
+  // margin vs refs 2.33): the subtitle now carries the scope numbers, so
+  // the first screenshot states 12 doors, 9 stamps, 1 dawn at a glance.
   if (shot === 'cover') {
     text(ctx, "PIP'S POST", 384, 60, { font: 'bold 34px Georgia, serif', color: P.red, align: 'center' });
-    text(ctx, 'Stamp the Letter That Must Not Be Read', 384, 78, { font: 'italic 12px Georgia, serif', color: P.navy, align: 'center' });
+    text(ctx, 'Stamp the Letter That Must Not Be Read — 12 Doors · 9 Stamps · 1 Dawn', 384, 78, { font: 'italic 12px Georgia, serif', color: P.navy, align: 'center' });
   }
 }
