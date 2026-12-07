@@ -44,20 +44,25 @@ function drawRoom(ctx) {
   text(ctx, 'THE MORNING POST', 128, 222, { font: 'bold 10px Verdana, sans-serif', color: P.navy, align: 'center' });
 }
 
-/** The pigeonhole wall: 12 little boxes; #7 holds the letter (glowing). */
+/** The pigeonhole wall: 12 little boxes; #7 holds the letter (glowing).
+ *  v2 (arena R1: S4 — the grid read as a flat UI, not a painted stamp
+ *  world): every pigeonhole is now a real perforated STAMP in a postal
+ *  colour (red / teal / wood), so the stamp-world twist is unmistakable
+ *  at 40% scale. #7 is postal red, with the letter inside. */
 function drawPigeonholes(ctx, state) {
   const x0 = 260;
   const y0 = 88;
   const cw = 46;
   const ch = 38;
   const gap = 6;
+  const stampColors = [P.red, P.teal, P.wood];
   for (let row = 0; row < 3; row += 1) {
     for (let col = 0; col < 4; col += 1) {
       const n = row * 4 + col + 1;
       const x = x0 + col * (cw + gap);
       const y = y0 + row * (ch + gap);
-      fillRR(ctx, x, y, cw, ch, 4, P.wood);
-      strokeRR(ctx, x, y, cw, ch, 4, P.woodDark, 1.5);
+      const fill = n === 7 ? P.red : stampColors[(n - 1) % stampColors.length];
+      stamp(ctx, x, y, cw, ch, 4, fill, P.paper);
       ctx.fillStyle = P.navy;
       ctx.fillRect(x + 8, y + 7, cw - 16, 5);
       text(ctx, String(n), x + cw / 2, y + ch - 9, { font: 'bold 11px Verdana, sans-serif', color: P.paper, align: 'center' });
@@ -172,12 +177,14 @@ export function drawPostOffice(ctx, state, shot) {
   hotspotRing(ctx, hb.x, hb.y, hb.w, hb.h, barking ? 1.2 : 0);
   pill(ctx, hb.label + (barking ? ' — HAPPY!' : ''), 620, 312, barking ? P.teal : P.red);
   // Pip: centre in the cover; at the seal press in the puzzle (the moment).
+  // v2 (arena R1: S4 — stronger silhouette): Pip is bigger, so the
+  // protagonist reads by silhouette at 40% scale.
   if (shot === 'puzzle') {
     shadow(ctx, 470, 394, 34);
-    drawPip(ctx, 470, 394, 1.05);
+    drawPip(ctx, 470, 394, 1.15);
   } else {
     shadow(ctx, 330, 394, 34);
-    drawPip(ctx, 330, 394, 1);
+    drawPip(ctx, 330, 394, 1.15);
   }
   drawCursorLabel(ctx, state);
   // The cover title, big ABOVE the scene (only on the cover shot).

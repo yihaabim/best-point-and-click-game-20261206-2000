@@ -40,11 +40,15 @@ export function stateForShot(name) {
     s.screen = 'postOffice';
     s.letter = 'pigeonhole';
     s.biscuit = 'inventory';
-    s.wrenMood = 2; // WATCHING
+    // v2 (arena R1: S2 decides most duels): the lie already happened — Wren
+    // caught Pip, so her memory is VISIBLE in the cover itself: the
+    // SHE REMEMBERS tag + the wrenLie line + mood dropped to SUSPICIOUS.
+    s.wrenMood = 1; // SUSPICIOUS — one level down for the caught lie
     s.wrenTurned = false;
     s.countdown = 581; // 09:41
-    s.dialogue = 'wrenFirst';
-    s.lastCause = '—';
+    s.lies = 1;
+    s.dialogue = 'wrenLie';
+    s.lastCause = 'You lied';
     s.cursorLabel = 'TAKE';
     s.hover = 'pigeonhole';
     return s;

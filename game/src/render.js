@@ -11,15 +11,21 @@ export const W = 768;
 export const H = 480;
 
 /** The permanent info strip (top): the rule, the nearest threat, the cause.
- *  Kept short on purpose — three segments must fit 768 px at 9 px. */
+ *  Kept short on purpose — three segments must fit 768 px at 9 px.
+ *  v2 (arena R1: S4 — the navy bar read as a "debug bar" / UI chrome):
+ *  the strip is now a cream paper notice with a red rule underneath, so it
+ *  feels like part of the postal world, not chrome. Same content, same
+ *  positions — only the dressing changed. */
 export function drawInfoStrip(ctx, state) {
-  fillRR(ctx, 0, 0, W, 26, 0, P.navy);
+  fillRR(ctx, 0, 0, W, 26, 0, P.paper);
+  ctx.fillStyle = P.red;
+  ctx.fillRect(0, 24, W, 2);
   const threat = state.wrenTurned
     ? `THREAT: WREN TURNED · VAN ${fmtTime(state.countdown)}`
     : `THREAT: WREN ${MOODS[state.wrenMood]} · 3 m · VAN ${fmtTime(state.countdown)}`;
-  text(ctx, 'RULE: STAMP BEFORE THE VAN LEAVES', 10, 17, { font: 'bold 9px Verdana, sans-serif', color: P.white });
-  text(ctx, threat, W / 2, 17, { font: 'bold 9px Verdana, sans-serif', color: P.yellow, align: 'center' });
-  text(ctx, `CAUSE: ${state.lastCause.toUpperCase()}`, W - 10, 17, { font: 'bold 9px Verdana, sans-serif', color: P.white, align: 'right' });
+  text(ctx, 'RULE: STAMP BEFORE THE VAN LEAVES', 10, 17, { font: 'bold 9px Verdana, sans-serif', color: P.navy });
+  text(ctx, threat, W / 2, 17, { font: 'bold 9px Verdana, sans-serif', color: P.red, align: 'center' });
+  text(ctx, `CAUSE: ${state.lastCause.toUpperCase()}`, W - 10, 17, { font: 'bold 9px Verdana, sans-serif', color: P.navy, align: 'right' });
 }
 
 /** The dialogue card (above the inventory): who speaks, and what they say. */
